@@ -1,0 +1,10 @@
+PRAGMA foreign_keys=OFF;
+BEGIN TRANSACTION;
+CREATE TABLE android_metadata (locale TEXT);
+INSERT INTO android_metadata VALUES('en_US');
+CREATE TABLE `tasks` (`id` TEXT NOT NULL, `title` TEXT NOT NULL, `description` TEXT, `deadline` TEXT NOT NULL, `createdAt` TEXT NOT NULL, `isCompleted` INTEGER NOT NULL, `ownerId` TEXT NOT NULL, `sharedWith` TEXT NOT NULL, PRIMARY KEY(`id`));
+INSERT INTO tasks VALUES('b44016f8-48f0-468d-a936-d3c69e14d6a0','read an article','article about design','2025-11-15T12:00:00','2025-11-14T22:18:39.794357',0,'3','');
+CREATE TABLE `users` (`id` TEXT NOT NULL, `username` TEXT NOT NULL, `email` TEXT NOT NULL, `password` TEXT NOT NULL, PRIMARY KEY(`id`));
+CREATE TABLE room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT);
+INSERT INTO room_master_table VALUES(42,'ae47c53ed537b4c775973836ff06cd46');
+COMMIT;
